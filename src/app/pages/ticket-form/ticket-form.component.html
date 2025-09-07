@@ -1,0 +1,39 @@
+<div class="modal fade show d-block" tabindex="-1" style="background: rgba(0, 0, 0, 0.5);">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">{{ ticket?.id ? 'Edit Ticket' : 'Create Ticket' }}</h5>
+        <button type="button" class="btn-close" (click)="close()"></button>
+      </div>
+
+      <form (ngSubmit)="submit()" #ticketForm="ngForm">
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input class="form-control" [(ngModel)]="ticketData.title" name="title" placeholder="Enter Title" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea class="form-control" [(ngModel)]="ticketData.description" name="description" placeholder="Enter Description" rows="3" required></textarea>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Status</label>
+            <select class="form-select" [(ngModel)]="ticketData.status" name="status" required>
+              <option *ngFor="let status of statuses" [value]="status">{{ status }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-secondary" (click)="close()" type="button">Cancel</button>
+          <button class="btn btn-primary" [disabled]="!ticketForm.form.valid" type="submit">
+            {{ ticket?.id ? 'Update' : 'Create' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
